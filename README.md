@@ -7,9 +7,9 @@
 用 fnm 选择仓库 `.node-version` 中的版本，然后执行：
 
 ~~~sh
-npm ci
-npm run check
-npm pack
+bun install --frozen-lockfile
+bun run check
+bun pm pack
 ~~~
 
 构建会生成 ESM、组件类型声明和独立样式。Vue 由使用方提供。
@@ -19,7 +19,7 @@ npm pack
 在具有私仓读取权限的构建环境中，安装时把下面的 `COMMIT_SHA` 换成要使用的提交 SHA。提交应用的依赖锁文件以复现构建。
 
 ~~~sh
-npm install --save-exact @qfxaile/ui@git+ssh://git@github.com/Qfxaile/Qfxaile-UI.git#COMMIT_SHA
+bun add --exact @qfxaile/ui@git+ssh://git@github.com/Qfxaile/Qfxaile-UI.git#COMMIT_SHA
 ~~~
 
 ~~~vue

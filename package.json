@@ -5,17 +5,29 @@
   "private": true,
   "type": "module",
   "repository": "git+ssh://git@github.com/Qfxaile/Qfxaile-UI.git",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "exports": {
-    ".": {"types": "./dist/index.d.ts", "import": "./dist/index.js"},
-    "./style.css": {"types": "./dist/style.css.d.ts", "default": "./dist/style.css"}
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": {
+      "types": "./dist/style.css.d.ts",
+      "default": "./dist/style.css"
+    }
   },
-  "sideEffects": ["**/*.css"],
-  "peerDependencies": {"vue": "^3.5.0"},
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
   "scripts": {
     "check": "vue-tsc --noEmit",
-    "build": "vite build && vue-tsc --declaration --emitDeclarationOnly --outDir dist && node scripts/style-types.mjs",
-    "prepare": "npm run build"
+    "build": "vite build && vue-tsc --declaration --emitDeclarationOnly --outDir dist && bun scripts/style-types.mjs",
+    "prepare": "bun install --frozen-lockfile --ignore-scripts && bun run build"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "6.1.2",
@@ -23,5 +35,6 @@
     "vite": "8.4.6",
     "vue": "3.5.48",
     "vue-tsc": "3.4.5"
-  }
+  },
+  "packageManager": "bun@1.5.0"
 }
