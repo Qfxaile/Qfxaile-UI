@@ -4,7 +4,7 @@
   "description": "Qfxaile UI · 个人 Vue 3 组件库",
   "private": true,
   "type": "module",
-  "repository": "git+ssh://git@github.com/Qfxaile/qfxaile-ui.git",
+  "repository": "git+ssh://git@github.com/Qfxaile/Qfxaile-UI.git",
   "files": ["dist"],
   "exports": {
     ".": {"types": "./dist/index.d.ts", "import": "./dist/index.js"},

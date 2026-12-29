@@ -19,7 +19,7 @@ npm pack
 在具有私仓读取权限的构建环境中，安装时把下面的 `COMMIT_SHA` 换成要使用的提交 SHA。提交应用的依赖锁文件以复现构建。
 
 ~~~sh
-npm install --save-exact @qfxaile/ui@git+ssh://git@github.com/Qfxaile/qfxaile-ui.git#COMMIT_SHA
+npm install --save-exact @qfxaile/ui@git+ssh://git@github.com/Qfxaile/Qfxaile-UI.git#COMMIT_SHA
 ~~~
 
 ~~~vue
