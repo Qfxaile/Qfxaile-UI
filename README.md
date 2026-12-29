@@ -1,0 +1,51 @@
+# Qfxaile UI
+
+供个人项目共用的 Vue 3.5+ 和 TypeScript 组件库。包名为 `@qfxaile/ui`。主题沿用 AnyBerth 控制台的基础配色，可通过 `--qfx-*` CSS 变量调整。
+
+## 开发
+
+用 fnm 选择仓库 `.node-version` 中的版本，然后执行：
+
+~~~sh
+npm ci
+npm run check
+npm pack
+~~~
+
+构建会生成 ESM、组件类型声明和独立样式。Vue 由使用方提供。
+
+## 在 Vue 项目使用
+
+在具有私仓读取权限的构建环境中，安装时把下面的 `COMMIT_SHA` 换成要使用的提交 SHA。提交应用的依赖锁文件以复现构建。
+
+~~~sh
+npm install --save-exact @qfxaile/ui@git+ssh://git@github.com/Qfxaile/qfxaile-ui.git#COMMIT_SHA
+~~~
+
+~~~vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { QButton, QInput, QPageHeader } from '@qfxaile/ui'
+import '@qfxaile/ui/style.css'
+
+const query = ref('')
+</script>
+
+<template>
+  <QPageHeader title="搜索" />
+  <label for="query">关键词</label>
+  <QInput id="query" v-model="query" type="search" />
+  <QButton variant="primary" @click="query = ''">清空</QButton>
+</template>
+~~~
+
+| 组件 | 用法 |
+| --- | --- |
+| `QButton` | 通过默认插槽设置文字，支持 `type`、`variant`、`disabled` 和 `busy`。 |
+| `QInput` | 通过 `v-model` 绑定字符串。用原生 `label` 为输入框命名，错误时设置 `invalid`。 |
+| `QBadge` | 通过默认插槽提供状态文字。 |
+| `QAlert` | 提供操作反馈，紧急消息可设置 `urgent`。 |
+| `QEmptyState` | 支持标题、描述和默认插槽中的页面操作。 |
+| `QPageHeader` | 支持标题、描述和 `actions` 插槽。 |
+
+`QBadge` 和 `QAlert` 的 `tone` 支持 `neutral`、`success`、`warning` 和 `danger`。

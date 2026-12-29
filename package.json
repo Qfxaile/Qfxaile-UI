@@ -1,0 +1,27 @@
+{
+  "name": "@qfxaile/ui",
+  "version": "0.1.0-beta",
+  "description": "Qfxaile UI · 个人 Vue 3 组件库",
+  "private": true,
+  "type": "module",
+  "repository": "git+ssh://git@github.com/Qfxaile/qfxaile-ui.git",
+  "files": ["dist"],
+  "exports": {
+    ".": {"types": "./dist/index.d.ts", "import": "./dist/index.js"},
+    "./style.css": {"types": "./dist/style.css.d.ts", "default": "./dist/style.css"}
+  },
+  "sideEffects": ["**/*.css"],
+  "peerDependencies": {"vue": "^3.5.0"},
+  "scripts": {
+    "check": "vue-tsc --noEmit",
+    "build": "vite build && vue-tsc --declaration --emitDeclarationOnly --outDir dist && node scripts/style-types.mjs",
+    "prepare": "npm run build"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.1.2",
+    "typescript": "5.9.3",
+    "vite": "8.4.6",
+    "vue": "3.5.48",
+    "vue-tsc": "3.4.5"
+  }
+}
