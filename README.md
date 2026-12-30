@@ -1,6 +1,19 @@
 # Qfxaile UI
 
-供个人项目共用的 Vue 3.5+ 和 TypeScript 组件库。包名为 `@qfxaile/ui`。主题沿用 AnyBerth 控制台的基础配色，可通过 `--qfx-*` CSS 变量调整。
+供个人项目共用的 Vue 3.5+ 和 TypeScript 组件库。包名为 `@qfxaile/ui`。可通过 `--qfx-*` CSS 变量调整主题。
+
+## 目录结构
+
+| 路径               | 职责                                         |
+| ------------------ | -------------------------------------------- |
+| `src/components/`  | 公开组件及各自的样式，由 `src/index.ts` 导出 |
+| `src/theme.css`    | 主题变量和跨组件共用的样式                   |
+| `site/pages/`      | 快速开始与组件用法详情                       |
+| `site/components/` | 文档导航、搜索、预览、代码展示和参数表       |
+| `site/examples/`   | 与公开组件同名的交互示例及用法数据           |
+| `site/docs/`       | 示例契约、代码生成和目录索引                 |
+| `site/styles/`     | 文档站主题、布局与共享样式                   |
+| `scripts/`         | 示例检查和构建辅助脚本                       |
 
 ## 开发
 

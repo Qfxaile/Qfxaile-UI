@@ -1,60 +1,124 @@
 <script setup lang="ts">
-import type { Component } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { BookOpen, ExternalLink, Menu, Moon, Search, Sun, X, Layers } from '@lucide/vue'
+import { homeHref, pages, startHref } from './docs/catalog'
+import Navigation from './components/Navigation.vue'
+import Gallery from './components/Gallery.vue'
+import ComponentDetail from './pages/ComponentDetail.vue'
+import SearchDialog from './components/SearchDialog.vue'
+import GettingStarted from './pages/GettingStarted.vue'
 
-type Example = { default: Component; title: string; description: string }
+const href = ref(location.hash || homeHref)
+const start = computed(() => href.value === startHref)
+const current = computed(() => pages.find((page) => page.variant.href === href.value))
+const dark = ref(false)
+const search = ref<InstanceType<typeof SearchDialog>>()
+const drawer = ref<HTMLDialogElement>()
+const panel = ref<'目录' | '样式预览'>()
+const content = ref<HTMLElement>()
 
-/** 同一份 Vue 文件同时提供可运行示例与源码，新增文件由 Vite 自动发现。 */
-const examples = import.meta.glob<Example>('./examples/Q*.vue', { eager: true })
-const sources = import.meta.glob<string>('./examples/Q*.vue', {
-  eager: true,
-  query: '?raw',
-  import: 'default',
+function showPanel(name: '目录' | '样式预览') {
+  panel.value = name
+  drawer.value?.showModal()
+}
+
+/** 哈希地址支持静态部署和浏览器前进、后退。 */
+async function navigate() {
+  href.value = location.hash || homeHref
+  document.title =
+    (start.value ? '快速开始' : (current.value?.variant.title ?? '未找到用法')) + ' · Qfxaile UI'
+  drawer.value?.close()
+  await nextTick()
+  if (content.value) content.value.scrollTop = 0
+  document.querySelector('.desktop-nav [aria-current]')?.scrollIntoView({ block: 'nearest' })
+}
+function shortcut(event: KeyboardEvent) {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+    event.preventDefault()
+    drawer.value?.close()
+    search.value?.open()
+  }
+}
+onMounted(() => {
+  navigate()
+  window.addEventListener('hashchange', navigate)
+  window.addEventListener('keydown', shortcut)
 })
-const components = Object.entries(examples)
-  .map(([path, example]) => ({
-    name: path.slice('./examples/'.length, -4),
-    example,
-    source: sources[path],
-  }))
-  .sort((left, right) => left.name.localeCompare(right.name))
+onUnmounted(() => {
+  window.removeEventListener('hashchange', navigate)
+  window.removeEventListener('keydown', shortcut)
+})
 </script>
 
 <template>
-  <div class="layout">
-    <aside>
-      <a class="brand" href="#top">Qfxaile UI</a>
-      <nav aria-label="文档目录">
-        <a href="#start">快速开始</a>
-        <a v-for="item in components" :key="item.name" :href="'#' + item.name"
-          >{{ item.example.title }} <small>{{ item.name }}</small></a
+  <div class="docs" :class="{ dark }">
+    <header class="topbar">
+      <div class="brand-area">
+        <button aria-label="打开目录" class="icon-button menu-trigger" @click="showPanel('目录')">
+          <Menu />
+        </button>
+        <a class="brand" :href="homeHref"
+          ><span class="mark" aria-hidden="true"></span>Qfxaile UI</a
         >
-      </nav>
-    </aside>
-    <main id="top">
-      <header class="hero">
-        <p class="stack">Vue 3 · TypeScript</p>
-        <h1>Qfxaile UI</h1>
-        <p>为个人项目提供统一样式与交互的 Vue 组件库。</p>
-      </header>
-      <section id="start">
-        <h2>快速开始</h2>
-        <p>用 Bun 安装。将 <code>COMMIT_SHA</code> 换成要锁定的提交 SHA。</p>
-        <pre><code>bun add --exact "@qfxaile/ui@git+https://github.com/Qfxaile/Qfxaile-UI.git#COMMIT_SHA"</code></pre>
-        <pre><code>import { QButton } from '@qfxaile/ui'
-import '@qfxaile/ui/style.css'</code></pre>
-        <p>Vue 版本要求为 3.5 或更高的 3.x。通过 <code>--qfx-*</code> CSS 变量可以调整主题。</p>
-      </section>
-      <section v-for="item in components" :id="item.name" :key="item.name">
-        <h2>
-          {{ item.example.title }} <code>{{ item.name }}</code>
-        </h2>
-        <p>{{ item.example.description }}</p>
-        <div class="demo"><component :is="item.example.default" /></div>
-        <details>
-          <summary>查看示例源码</summary>
-          <pre><code>{{ item.source }}</code></pre>
-        </details>
-      </section>
+      </div>
+      <div class="top-content">
+        <button class="search-trigger" aria-label="搜索组件" @click="search?.open()">
+          <Search /><span>搜索组件或用法</span><kbd>Ctrl K</kbd>
+        </button>
+        <div class="tools">
+          <a class="guide-link" :href="startHref"><BookOpen />快速开始</a>
+          <a
+            class="repo-link"
+            href="https://github.com/Qfxaile/Qfxaile-UI"
+            target="_blank"
+            rel="noopener"
+            >GitHub<ExternalLink
+          /></a>
+          <button
+            class="icon-button"
+            :aria-label="dark ? '切换浅色模式' : '切换深色模式'"
+            @click="dark = !dark"
+          >
+            <Sun v-if="dark" /><Moon v-else />
+          </button>
+          <button
+            class="icon-button preview-trigger"
+            aria-label="打开样式预览"
+            @click="showPanel('样式预览')"
+          >
+            <Layers />
+          </button>
+        </div>
+      </div>
+    </header>
+    <aside class="desktop-nav"><Navigation :href :current="current?.guide.name" /></aside>
+    <main ref="content" tabindex="-1">
+      <ComponentDetail v-if="current" :key="href" :current :dark />
+      <GettingStarted v-else-if="start" />
+      <article v-else class="article">
+        <h1>未找到用法</h1>
+        <a :href="homeHref">返回组件文档</a>
+      </article>
     </main>
+    <aside class="desktop-gallery"><Gallery :guide="current?.guide" :href /></aside>
+    <dialog
+      ref="drawer"
+      class="drawer"
+      :class="{ right: panel === '样式预览' }"
+      :aria-label="panel"
+      @close="panel = undefined"
+      @click.self="drawer?.close()"
+    >
+      <div
+        v-if="panel"
+        class="drawer-inner"
+        @click="($event.target as Element).closest('a') && drawer?.close()"
+      >
+        <button class="icon-button close" aria-label="关闭" @click="drawer?.close()"><X /></button>
+        <Navigation v-if="panel === '目录'" :href :current="current?.guide.name" />
+        <Gallery v-else :guide="current?.guide" :href />
+      </div>
+    </dialog>
+    <SearchDialog ref="search" />
   </div>
 </template>

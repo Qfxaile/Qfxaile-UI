@@ -1,0 +1,100 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    15px/1.6 Inter,
+    'Noto Sans CJK SC',
+    system-ui,
+    sans-serif;
+}
+.docs {
+  --line: #e5e9e7;
+  --rail: #f7f9f8;
+  --ghost: #717e79;
+  --accent: #087257;
+  --selected: #e5f4ed;
+  --selected-line: #229371;
+  --dots: #d9e3dd;
+}
+.docs.dark {
+  color-scheme: dark;
+  --qfx-color-surface: #16201e;
+  --qfx-color-subtle: #192523;
+  --qfx-color-hover: #233631;
+  --qfx-color-border: #40534d;
+  --qfx-color-text: #e9f1ed;
+  --qfx-color-muted: #a9bab3;
+  --qfx-color-focus: #61cca3;
+  --qfx-color-primary: #7cdbb5;
+  --qfx-color-primary-hover: #a7edcd;
+  --qfx-color-on-primary: #103628;
+  --qfx-tone-neutral-bg: #2c3c37;
+  --qfx-tone-neutral-text: #cadbd3;
+  --qfx-tone-success-bg: #173f31;
+  --qfx-tone-success-text: #98e6bd;
+  --qfx-tone-warning-bg: #49371c;
+  --qfx-tone-warning-text: #ffda85;
+  --qfx-tone-danger-bg: #47272f;
+  --qfx-tone-danger-text: #ffb0bd;
+  --line: #2e3d38;
+  --rail: #121b19;
+  --ghost: #9baca4;
+  --accent: #7cdbb5;
+  --selected: #1b392e;
+  --selected-line: #6eca9d;
+  --dots: #2c3d36;
+}
+.docs :where(a, button, summary) {
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+:where(button:not(.qfx-button)) {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+:where(h1, h2, h3, p) {
+  margin: 0;
+}
+:where(h1, h2, h3) {
+  line-height: 1.4;
+}
+code,
+pre,
+kbd {
+  font-family: 'IBM Plex Mono', ui-monospace, 'DejaVu Sans Mono', monospace;
+}
+svg.lucide {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.8;
+  flex: none;
+}
+:where(button, a, summary, pre):focus-visible {
+  outline: 2px solid var(--qfx-color-focus);
+  outline-offset: 2px;
+}
+:where(.desktop-nav, .gallery-list, main, .nav-tree, .results, pre, .table-wrap) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--qfx-color-border) transparent;
+  overscroll-behavior: contain;
+}
+
+dialog {
+  padding: 0;
+  border: 0;
+  background: var(--qfx-color-surface);
+  color: inherit;
+}
+dialog::backdrop {
+  background: #091d1866;
+  backdrop-filter: blur(3px);
+}

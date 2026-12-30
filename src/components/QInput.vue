@@ -21,3 +21,31 @@ const value = defineModel<string>()
     :aria-invalid="invalid || undefined"
   />
 </template>
+
+<style>
+.qfx-input {
+  width: 100%;
+  background: var(--qfx-color-surface);
+  box-shadow: var(--qfx-shadow-control);
+}
+
+.qfx-input::placeholder {
+  color: var(--qfx-color-muted);
+  opacity: 1;
+}
+
+.qfx-input:enabled:hover,
+.qfx-input:focus {
+  border-color: var(--qfx-color-focus);
+}
+
+.qfx-input:disabled {
+  background: var(--qfx-color-subtle);
+}
+
+.qfx-input[aria-invalid='true'] {
+  border-color: var(--qfx-tone-danger-text);
+  background: var(--qfx-tone-danger-bg);
+  outline-color: var(--qfx-tone-danger-text);
+}
+</style>

@@ -1,6 +1,8 @@
 import { readdir } from 'node:fs/promises'
 
-const componentNames = (await readdir(new URL('../src/', import.meta.url))).filter(isComponent)
+const componentNames = (await readdir(new URL('../src/components/', import.meta.url))).filter(
+  isComponent,
+)
 const exampleNames = (await readdir(new URL('../site/examples/', import.meta.url))).filter(
   isComponent,
 )

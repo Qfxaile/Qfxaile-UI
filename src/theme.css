@@ -1,25 +1,26 @@
 :root {
-  --qfx-color-text: #20233a;
-  --qfx-color-muted: #5c6277;
-  --qfx-color-border: #d2d6e4;
+  --qfx-color-text: #1b2b25;
+  --qfx-color-muted: #586a61;
+  --qfx-color-border: #cbd8d0;
   --qfx-color-surface: #fff;
-  --qfx-color-subtle: #fbfbfe;
-  --qfx-color-hover: #eeedf9;
-  --qfx-color-primary: #5546d3;
-  --qfx-color-primary-hover: #4739bd;
+  --qfx-color-subtle: #f5f8f6;
+  --qfx-color-hover: #ecf3ee;
+  --qfx-color-primary: #17624d;
+  --qfx-color-primary-hover: #104e3d;
   --qfx-color-on-primary: #fff;
-  --qfx-color-focus: #6655d8;
-  --qfx-tone-neutral-text: #514d6a;
-  --qfx-tone-neutral-bg: #eeeaf8;
-  --qfx-tone-success-text: #126044;
-  --qfx-tone-success-bg: #dcf3e8;
-  --qfx-tone-warning-text: #74510b;
-  --qfx-tone-warning-bg: #fff1cc;
-  --qfx-tone-danger-text: #8c303c;
-  --qfx-tone-danger-bg: #fae5e8;
-  --qfx-radius-control: 0.58rem;
-  --qfx-radius-panel: 0.85rem;
-  --qfx-control-height: 2.65rem;
+  --qfx-color-focus: #217760;
+  --qfx-tone-neutral-text: #42594e;
+  --qfx-tone-neutral-bg: #edf2ef;
+  --qfx-tone-success-text: #156148;
+  --qfx-tone-success-bg: #e8f6ee;
+  --qfx-tone-warning-text: #785009;
+  --qfx-tone-warning-bg: #fdf4dc;
+  --qfx-tone-danger-text: #a13746;
+  --qfx-tone-danger-bg: #fdf0f1;
+  --qfx-radius-control: 0.6rem;
+  --qfx-radius-panel: 0.9rem;
+  --qfx-control-height: 2.625rem;
+  --qfx-shadow-control: 0 1px 2px rgb(18 41 30 / 9%);
 }
 
 .qfx-control {
@@ -27,9 +28,14 @@
   min-height: var(--qfx-control-height);
   border: 1px solid var(--qfx-color-border);
   border-radius: var(--qfx-radius-control);
-  padding: 0.55rem 0.8rem;
+  padding: 0.625rem 0.875rem;
   color: var(--qfx-color-text);
   font: inherit;
+  line-height: 1.35;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
 }
 
 .qfx-control:focus-visible {
@@ -37,49 +43,18 @@
   outline-offset: 2px;
 }
 
-.qfx-button {
-  background: var(--qfx-color-surface);
-  font-weight: 650;
-  cursor: pointer;
-}
-
-.qfx-button:enabled:hover {
-  background: var(--qfx-color-hover);
-}
 .qfx-control:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-
-.qfx-button[data-variant='primary'] {
-  color: var(--qfx-color-on-primary);
-  background: var(--qfx-color-primary);
-  border-color: transparent;
-}
-
-.qfx-button[data-variant='primary']:enabled:hover {
-  background: var(--qfx-color-primary-hover);
-}
-
-.qfx-button[data-variant='text'] {
-  color: var(--qfx-color-primary);
-  background: transparent;
-  border-color: transparent;
-}
-
-.qfx-input {
-  width: 100%;
-  background: var(--qfx-color-subtle);
-}
-.qfx-input[aria-invalid='true'] {
-  border-color: var(--qfx-tone-danger-text);
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 :is(.qfx-badge, .qfx-alert) {
   --qfx-tone-text: var(--qfx-tone-neutral-text);
   --qfx-tone-bg: var(--qfx-tone-neutral-bg);
+  --qfx-tone-border: color-mix(in srgb, var(--qfx-tone-text) 21%, var(--qfx-tone-bg));
   color: var(--qfx-tone-text);
   background: var(--qfx-tone-bg);
+  border: 1px solid var(--qfx-tone-border, currentColor);
 }
 
 :is(.qfx-badge, .qfx-alert)[data-tone='success'] {
@@ -97,45 +72,8 @@
   --qfx-tone-bg: var(--qfx-tone-danger-bg);
 }
 
-.qfx-badge {
-  display: inline-block;
-  border-radius: 1rem;
-  padding: 0.25rem 0.65rem;
-  font-size: 0.875em;
-  font-weight: 650;
-}
-.qfx-alert {
-  border-radius: var(--qfx-radius-control);
-  padding: 0.75rem 1rem;
-}
-
-.qfx-empty {
-  border: 1px dashed var(--qfx-color-border);
-  border-radius: var(--qfx-radius-panel);
-  padding: 2rem 1rem;
-  text-align: center;
-  color: var(--qfx-color-muted);
-}
-
-.qfx-empty p {
-  margin: 0.5rem 0;
-}
-
-.qfx-page-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  color: var(--qfx-color-text);
-}
-
-.qfx-page-header h1 {
-  margin: 0;
-  font-size: clamp(1.6rem, 4vw, 2.5rem);
-  line-height: 1.2;
-}
-.qfx-page-header p {
-  margin: 0.4rem 0 0;
-  color: var(--qfx-color-muted);
+@media (prefers-reduced-motion: reduce) {
+  .qfx-control {
+    transition: none;
+  }
 }
