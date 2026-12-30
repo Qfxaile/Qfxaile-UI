@@ -49,4 +49,15 @@ const value = defineModel<string>()
   background: var(--qfx-tone-danger-bg);
   outline-color: var(--qfx-tone-danger-text);
 }
+.qfx-input[type='search'] {
+  padding-inline-start: 2.6rem;
+  background-image: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2372887c%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210.5%22%20cy%3D%2210.5%22%20r%3D%226.5%22%2F%3E%3Cpath%20d%3D%22m16%2016%204%204%22%2F%3E%3C%2Fsvg%3E');
+  background-position: left 0.875rem center;
+  background-repeat: no-repeat;
+  background-size: 1.05rem;
+}
+.qfx-input:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--qfx-color-focus) 14%, transparent);
+  outline-offset: 1px;
+}
 </style>

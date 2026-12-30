@@ -1,4 +1,16 @@
-import { TextCursorInput, MousePointerClick, Tag, PanelTop, Inbox, Info, Box } from '@lucide/vue'
+import {
+  TextCursorInput,
+  MousePointerClick,
+  Tag,
+  PanelTop,
+  Inbox,
+  Info,
+  Box,
+  SquareCheck,
+  FileUp,
+  ListFilter,
+  AlignLeft,
+} from '@lucide/vue'
 import type { Guide } from './guide'
 
 /** 同名文件同时提供示例、导航和源码。 */
@@ -10,6 +22,10 @@ const sources = import.meta.glob<string>('../examples/Q*.vue', {
 })
 const icons = new Map([
   ['QInput', TextCursorInput],
+  ['QSelect', ListFilter],
+  ['QTextarea', AlignLeft],
+  ['QCheckbox', SquareCheck],
+  ['QFileInput', FileUp],
   ['QButton', MousePointerClick],
   ['QBadge', Tag],
   ['QPageHeader', PanelTop],

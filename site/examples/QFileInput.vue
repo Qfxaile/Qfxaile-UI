@@ -16,6 +16,7 @@ export const parameters: ApiRow[] = [
   ['@change', 'Event', '—', '通过事件目标的 files 读取文件。'],
   ['required', 'boolean', 'false', '参与原生表单必填校验。'],
   ['disabled', 'boolean', 'false', '禁用字段，提交时跳过。'],
+  ['hint', 'string', '—', '文件类型和大小约束的说明文案。'],
   ['name', 'string', '—', '原生表单字段名。'],
   ['invalid', 'boolean', 'false', '设置错误样式与 aria-invalid。'],
 ]
@@ -23,7 +24,7 @@ export const styles = ['color-primary', 'color-border', 'color-surface', 'color-
 </script>
 
 <script setup lang="ts">
-import { ref, useId } from 'vue'
+import { computed, ref, useId } from 'vue'
 import { QFileInput, QButton, QCheckbox } from '../../src'
 import DemoFrame from '../components/DemoFrame.vue'
 import { vueCode, type ExampleProps } from '../docs/guide'
@@ -51,11 +52,21 @@ function submit(event: Event) {
       ([key, data]) => key + '=' + (typeof data === 'string' ? data : data.name),
     ).join('，') || '字段未提交'
 }
-const code = vueCode(
-  'QFileInput',
-  '<label for="photo">成品照片</label>\n<QFileInput id="photo" name="photo" accept="image/png,image/jpeg" @change="choose" />',
-  'function choose(event: Event) {\n  const file = (event.target as HTMLInputElement).files?.[0]\n  console.log(file?.name)\n}',
-)
+const code = computed(() => {
+  const attrs = [
+    required.value && 'required',
+    disabled.value && 'disabled',
+    invalid.value && 'invalid',
+  ]
+    .filter(Boolean)
+    .join(' ')
+  return vueCode(
+    'QFileInput',
+    `<label for="photo">成品照片</label>
+<QFileInput id="photo" name="photo" accept="image/png,image/jpeg" hint="支持 PNG、JPEG 图片" ${attrs} @change="choose" />`,
+    'function choose(event: Event) {\n  const file = (event.target as HTMLInputElement).files?.[0]\n  console.log(file?.name)\n}',
+  )
+})
 </script>
 
 <template>
@@ -66,6 +77,7 @@ const code = vueCode(
         :id="id"
         name="photo"
         accept="image/png,image/jpeg"
+        hint="支持 PNG、JPEG 图片"
         :required
         :disabled
         :invalid

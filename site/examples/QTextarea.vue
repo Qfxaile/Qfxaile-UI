@@ -22,7 +22,7 @@ export const styles = ['color-primary', 'color-border', 'color-surface', 'color-
 </script>
 
 <script setup lang="ts">
-import { ref, useId } from 'vue'
+import { computed, ref, useId } from 'vue'
 import { QTextarea, QButton, QCheckbox } from '../../src'
 import DemoFrame from '../components/DemoFrame.vue'
 import { vueCode, type ExampleProps } from '../docs/guide'
@@ -50,11 +50,21 @@ function submit(event: Event) {
       ([key, data]) => key + '=' + (typeof data === 'string' ? data : data.name),
     ).join('，') || '字段未提交'
 }
-const code = vueCode(
-  'QTextarea',
-  '<label for="steps">做法</label>\n<QTextarea id="steps" v-model="value" name="steps" :rows="3" required />',
-  "const value = ref('')",
-)
+const code = computed(() => {
+  const attrs = [
+    required.value && 'required',
+    disabled.value && 'disabled',
+    invalid.value && 'invalid',
+  ]
+    .filter(Boolean)
+    .join(' ')
+  return vueCode(
+    'QTextarea',
+    `<label for="steps">做法</label>
+<QTextarea id="steps" v-model="value" name="steps" :rows="3" ${attrs} />`,
+    "const value = ref('')",
+  )
+})
 </script>
 
 <template>

@@ -23,7 +23,7 @@ export const styles = ['color-primary', 'color-border', 'color-surface', 'color-
 </script>
 
 <script setup lang="ts">
-import { ref, useId } from 'vue'
+import { computed, ref, useId } from 'vue'
 import { QSelect, QButton, QCheckbox } from '../../src'
 import DemoFrame from '../components/DemoFrame.vue'
 import { vueCode, type ExampleProps } from '../docs/guide'
@@ -51,11 +51,25 @@ function submit(event: Event) {
       ([key, data]) => key + '=' + (typeof data === 'string' ? data : data.name),
     ).join('，') || '字段未提交'
 }
-const code = vueCode(
-  'QSelect',
-  '<label for="category">食谱分类</label>\n<QSelect id="category" v-model="value" name="category" required>\n  <option value="">请选择分类</option>\n  <option value="home">家常菜</option>\n  <option value="soup">汤羹</option>\n</QSelect>',
-  "const value = ref('')",
-)
+const code = computed(() => {
+  const attrs = [
+    required.value && 'required',
+    disabled.value && 'disabled',
+    invalid.value && 'invalid',
+  ]
+    .filter(Boolean)
+    .join(' ')
+  return vueCode(
+    'QSelect',
+    `<label for="category">食谱分类</label>
+<QSelect id="category" v-model="value" name="category" ${attrs}>
+  <option value="">请选择分类</option>
+  <option value="home">家常菜</option>
+  <option value="soup">汤羹</option>
+</QSelect>`,
+    "const value = ref('')",
+  )
+})
 </script>
 
 <template>
