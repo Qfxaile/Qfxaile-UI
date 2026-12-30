@@ -54,12 +54,16 @@ const query = ref('')
 
 | 组件          | 用法                                                                           |
 | ------------- | ------------------------------------------------------------------------------ |
-| `QButton`     | 通过默认插槽设置文字，支持 `type`、`variant`、`disabled` 和 `busy`。           |
+| `QButton`     | 通过默认插槽设置文字，支持 `type`、`variant`、`size`、`disabled` 和 `busy`。   |
 | `QInput`      | 通过 `v-model` 绑定字符串。用原生 `label` 为输入框命名，错误时设置 `invalid`。 |
 | `QBadge`      | 通过默认插槽提供状态文字。                                                     |
 | `QAlert`      | 提供操作反馈，紧急消息可设置 `urgent`。                                        |
 | `QEmptyState` | 支持标题、描述和默认插槽中的页面操作。                                         |
 | `QPageHeader` | 支持标题、描述和 `actions` 插槽。                                              |
+
+新增表单控件包括 QSelect、QTextarea、QCheckbox 和 QFileInput，支持原生表单命名、必填、禁用和重置。文件选择通过原生 change 事件提供 FileList，使用 hint 显示业务约束说明。
+
+下拉选单在支持 appearance: base-select 的浏览器中展示带分组、选中标记的定制弹层。组件内的图标由本地 SVG 和 CSS 提供，部署页面的图片策略需允许 data: 图片。
 
 `QBadge` 和 `QAlert` 的 `tone` 支持 `neutral`、`success`、`warning` 和 `danger`。
 

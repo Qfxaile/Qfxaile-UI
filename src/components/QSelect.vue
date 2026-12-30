@@ -18,7 +18,6 @@ const value = defineModel<string>()
 .qfx-select {
   width: 100%;
   min-width: 0;
-  min-height: 2.875rem;
   appearance: none;
   padding-inline: 0.875rem 2.75rem;
   background: var(--qfx-color-surface)
