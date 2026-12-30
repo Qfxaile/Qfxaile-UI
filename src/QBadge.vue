@@ -1,5 +1,11 @@
 <script setup lang="ts">
-withDefaults(defineProps<{ tone?: 'neutral' | 'success' | 'warning' | 'danger' }>(), { tone: 'neutral' })
+withDefaults(
+  defineProps<{
+    /** 标签的语义色，默认为 neutral。 */
+    tone?: 'neutral' | 'success' | 'warning' | 'danger'
+  }>(),
+  { tone: 'neutral' },
+)
 </script>
 
 <template>

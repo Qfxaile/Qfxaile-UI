@@ -1,5 +1,10 @@
 <script setup lang="ts">
-defineProps<{ title: string; description?: string }>()
+defineProps<{
+  /** 页面主标题，渲染为一级标题。 */
+  title: string
+  /** 解释页面用途的补充说明。 */
+  description?: string
+}>()
 </script>
 
 <template>

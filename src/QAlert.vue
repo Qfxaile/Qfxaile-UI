@@ -1,8 +1,13 @@
 <script setup lang="ts">
-withDefaults(defineProps<{
-  tone?: 'neutral' | 'success' | 'warning' | 'danger'
-  urgent?: boolean
-}>(), { tone: 'neutral' })
+withDefaults(
+  defineProps<{
+    /** 提示的语义色，默认为 neutral。 */
+    tone?: 'neutral' | 'success' | 'warning' | 'danger'
+    /** 紧急消息使用 alert 角色，其余消息使用 status 角色。 */
+    urgent?: boolean
+  }>(),
+  { tone: 'neutral' },
+)
 </script>
 
 <template>

@@ -1,5 +1,10 @@
 <script setup lang="ts">
-defineProps<{ title: string; description?: string }>()
+defineProps<{
+  /** 简短说明当前为空的内容。 */
+  title: string
+  /** 补充原因或说明用户可以执行的下一步。 */
+  description?: string
+}>()
 </script>
 
 <template>
