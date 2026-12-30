@@ -16,10 +16,10 @@ bun pm pack
 
 ## 在 Vue 项目使用
 
-在具有私仓读取权限的构建环境中，安装时把下面的 `COMMIT_SHA` 换成要使用的提交 SHA。提交应用的依赖锁文件以复现构建。
+安装时把下面的 `COMMIT_SHA` 换成要使用的提交 SHA。提交应用的依赖锁文件以复现构建。
 
 ~~~sh
-bun add --exact @qfxaile/ui@git+ssh://git@github.com/Qfxaile/Qfxaile-UI.git#COMMIT_SHA
+bun add --exact @qfxaile/ui@git+https://github.com/Qfxaile/Qfxaile-UI.git#COMMIT_SHA
 ~~~
 
 ~~~vue
@@ -49,3 +49,7 @@ const query = ref('')
 | `QPageHeader` | 支持标题、描述和 `actions` 插槽。 |
 
 `QBadge` 和 `QAlert` 的 `tone` 支持 `neutral`、`success`、`warning` 和 `danger`。
+
+## 组件文档
+
+运行 `bun run site:dev` 预览，运行 `bun run site:check` 和 `bun run site:build` 检查并生成静态站点。GitHub Actions 将站点发布到 [GitHub Pages](https://qfxaile.github.io/Qfxaile-UI/)。
