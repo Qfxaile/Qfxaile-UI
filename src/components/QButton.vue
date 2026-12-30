@@ -4,13 +4,15 @@ withDefaults(
     /** 原生按钮类型，默认为 button，避免意外提交表单。 */
     type?: 'button' | 'submit' | 'reset'
     /** 外观变体，默认为 default。 */
-    variant?: 'default' | 'primary' | 'text'
+    variant?: 'default' | 'primary' | 'text' | 'danger' | 'danger-text'
+    /** 紧凑布局使用 small，默认为 default。 */
+    size?: 'default' | 'small'
     /** 禁用按钮及其原生交互。 */
     disabled?: boolean
     /** 处理操作期间禁用按钮并标记忙碌状态，避免重复提交。 */
     busy?: boolean
   }>(),
-  { type: 'button', variant: 'default' },
+  { type: 'button', variant: 'default', size: 'default' },
 )
 </script>
 
@@ -19,6 +21,7 @@ withDefaults(
     class="qfx-control qfx-button"
     :type="type"
     :data-variant="variant"
+    :data-size="size"
     :disabled="disabled || busy"
     :aria-busy="busy || undefined"
   >
@@ -78,6 +81,27 @@ withDefaults(
   border-inline-end-color: transparent;
   border-radius: 50%;
   animation: qfx-busy-spin 750ms linear infinite;
+}
+
+.qfx-button[data-size='small'] {
+  min-height: 2.25rem;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.875em;
+}
+.qfx-button[data-variant='danger'] {
+  background: var(--qfx-tone-danger-text);
+  color: var(--qfx-color-on-primary);
+  border-color: transparent;
+}
+.qfx-button[data-variant='danger']:enabled:hover {
+  background: color-mix(in srgb, var(--qfx-tone-danger-text) 85%, black);
+}
+.qfx-button[data-variant='danger-text'] {
+  color: var(--qfx-tone-danger-text);
+  border-color: var(--qfx-tone-danger-text);
+}
+.qfx-button[data-variant='danger-text']:enabled:hover {
+  background: var(--qfx-tone-danger-bg);
 }
 
 @keyframes qfx-busy-spin {

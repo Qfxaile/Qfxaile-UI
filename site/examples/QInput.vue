@@ -22,6 +22,22 @@ export const variants: InputVariant[] = [
     placeholder: '请输入用户名',
   },
   {
+    id: 'number',
+    title: '数字输入框',
+    description: '使用原生 min、max 和 step 校验，绑定结果保留字符串。',
+    type: 'number',
+    label: '份数',
+    placeholder: '请输入份数',
+  },
+  {
+    id: 'date',
+    title: '日期输入框',
+    description: '绑定 YYYY-MM-DD 格式的本地日历日期。',
+    type: 'date',
+    label: '安排日期',
+    placeholder: '请选择日期',
+  },
+  {
     id: 'password',
     title: '密码输入框',
     description:
@@ -101,7 +117,7 @@ export const variants: InputVariant[] = [
 ]
 export const parameters: ApiRow[] = [
   ['v-model', 'string', '—', '绑定输入值，通过 update:modelValue 更新。'],
-  ['type', 'string', 'text', '可选 text、password、email、search、tel、url。'],
+  ['type', 'string', 'text', '可选 text、password、email、search、tel、url、number、date。'],
   ['invalid', 'boolean', 'false', '显示错误样式并设置 aria-invalid。'],
   ['placeholder', 'string', '—', '原生占位提示。'],
   ['required', 'boolean', 'false', '原生必填校验。'],

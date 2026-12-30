@@ -2,7 +2,7 @@
 withDefaults(
   defineProps<{
     /** 输入字段的原生类型，默认为 text。 */
-    type?: 'text' | 'email' | 'password' | 'search' | 'tel' | 'url'
+    type?: 'text' | 'email' | 'password' | 'search' | 'tel' | 'url' | 'number' | 'date'
     /** 标记输入无效并向辅助技术暴露该状态。 */
     invalid?: boolean
   }>(),
@@ -15,7 +15,8 @@ const value = defineModel<string>()
 
 <template>
   <input
-    v-model="value"
+    :value="value"
+    @input="value = ($event.target as HTMLInputElement).value"
     class="qfx-control qfx-input"
     :type="type"
     :aria-invalid="invalid || undefined"

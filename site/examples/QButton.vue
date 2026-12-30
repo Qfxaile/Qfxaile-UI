@@ -18,6 +18,9 @@ export const variants = [
     title: '文字按钮',
     description: '将 variant 设置为 text，让低优先级的操作融入正文或工具栏。',
   },
+  { id: 'danger', title: '危险操作', description: '用于删除等危险操作。' },
+  { id: 'danger-text', title: '次要危险操作', description: '以边框和文字标记危险操作。' },
+  { id: 'small', title: '紧凑按钮', description: '在列表工具栏中使用较小尺寸。' },
   {
     id: 'busy',
     title: '加载中',
@@ -30,7 +33,8 @@ export const variants = [
   },
 ]
 export const parameters: ApiRow[] = [
-  ['variant', 'string', 'default', '可选 default、primary、text。'],
+  ['variant', 'string', 'default', '可选 default、primary、text、danger、danger-text。'],
+  ['size', 'string', 'default', '可选 default、small。'],
   ['type', 'string', 'button', '可选 button、submit、reset。'],
   ['busy', 'boolean', 'false', '处理期间禁止重复提交。'],
   ['disabled', 'boolean', 'false', '禁用原生按钮。'],
@@ -55,7 +59,8 @@ import DemoFrame from '../components/DemoFrame.vue'
 import { vueCode, type ExampleProps } from '../docs/guide'
 const props = defineProps<ExampleProps>()
 const id = props.variant.id
-const appearance = id === 'default' || id === 'text' ? id : 'primary'
+const appearance =
+  id === 'default' || id === 'text' || id === 'danger' || id === 'danger-text' ? id : 'primary'
 const busy = ref(id === 'busy')
 const disabled = ref(id === 'disabled')
 const count = ref(0)
@@ -71,6 +76,7 @@ const label = computed(() =>
 const code = computed(() => {
   const attrs = [
     appearance !== 'default' && `variant="${appearance}"`,
+    id === 'small' && 'size="small"',
     busy.value && 'busy',
     disabled.value && 'disabled',
     '@click="count++"',
@@ -94,7 +100,14 @@ function reset() {
 <template>
   <DemoFrame :preview :code @reset="reset">
     <div class="sample-row">
-      <QButton :variant="appearance" :busy :disabled @click="count++">{{ label }}</QButton>
+      <QButton
+        :variant="appearance"
+        :size="id === 'small' ? 'small' : 'default'"
+        :busy
+        :disabled
+        @click="count++"
+        >{{ label }}</QButton
+      >
       <output v-if="!preview">已点击 {{ count }} 次</output>
     </div>
     <template #controls>
